@@ -1,0 +1,2 @@
+n_markets_analyzed,n_markets_with_episodes,n_episodes_total,n_long,n_short,median_duration_s,mean_duration_s,median_max_abs_spread,total_capped_profit_usd,total_uncapped_profit_usd
+250,241,40666,26287,14379,62.0,197.1019770815915,0.028999999999999915,108205.69750215972,260446.33235890005
