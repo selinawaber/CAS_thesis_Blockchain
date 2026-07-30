@@ -1,9 +1,6 @@
-"""Trade-price arbitrage proxy analysis for Polymarket binary markets.
+"""CAS UZH Blockchain Thesis Selina Waber - Trade-price arbitrage Analysis for Polymarket binary markets.
 
-See METHODOLOGY.md at the project root for the full write-up of how this package
-adapts the order-book-based methodology of Cheng et al. (2026) and the Unified
-State Machine of Yang (2026) to a dataset of executed trade fills rather than
-limit order book snapshots.
+I made a lot of comments in my code, I also commented where I used the help of Claude Code to wirte a function. See function descriptions. 
 """
 
 __version__ = "0.1.0"

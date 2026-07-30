@@ -1,5 +1,8 @@
 """Summary statistics, per-market rollups, and threshold-sensitivity analysis.
 
+These statistics were also coded with the help of Claude since i ran into issus and wanted to be comparable to the results of Cheng et al. (2026). 
+So to compare the stats i need to print the same stats like Cheng et al. 
+
 These are the descriptive-statistics analogs of the reference papers' summary tables
 (e.g. Cheng et al. Table 3.2/4.3, Yang's Table 5.1 cutoff-sensitivity check) applied to
 whatever `detection.run_detection` produces for this trade-fill dataset. See

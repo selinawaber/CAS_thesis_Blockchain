@@ -1,23 +1,19 @@
-"""Trade-price sum-to-1 arbitrage proxy detection.
+"""Trade-price sum-to-1 arbitrage detection.
 
-Cheng et al. (2026) detect arbitrage from Level-1 order book snapshots: an opportunity
-exists when Ask_A + Ask_B < $1.00 (buy path) or Bid_A + Bid_B > $1.00 (mint-and-sell
-path). Our dataset has neither Ask nor Bid quotes, only executed trade prices, so we
-adapt their *state reconstruction* technique (and Yang's Unified State Machine from
-Ch. 4, there used to align two related markets) to align the two complementary outcome
-tokens of a single binary market instead:
+Definition Arbitrage: An arbitrage opportunity exists when Ask_A + Ask_B < $1.00 (buy path) or Bid_A + Bid_B > $1.00 (mint-and-sell
+path). 
 
-  1. Build the unified timeline T_U = T_token1 ∪ T_token2 of all trade timestamps.
+Problem: Gvien Dataset has neither Ask nor Bid quotes, only executed trade prices, so I
+adapt their *state reconstruction* technique from Saguillo et al. (2025) paper:
+
+  1. Build the unified timeline T_U = T_token1 u T_token2 of all trade timestamps --> align the timeline first!!!!
   2. Forward-fill each token's last traded price onto T_U (never look ahead).
   3. price_sum(t) = price_token1(t) + price_token2(t); spread(t) = price_sum(t) - 1.
   4. Flag t where |spread(t)| exceeds `threshold`, group consecutive flags into
      "episodes", and size each episode's executable profit from the fill sizes of the
      underlying trades (our proxy for order book depth).
 
-This is deliberately closer to Saguillo et al. (2025) -- which Cheng et al. explicitly
-contrast themselves against for using executed-trade data rather than order-book
-snapshots -- than to Cheng et al.'s own method. See METHODOLOGY.md for the full
-discussion and its implications for interpreting "duration" and "profit" below.
+This should replicate what to Saguillo et al. (2025) did.
 """
 
 from __future__ import annotations
@@ -25,7 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-import pandas as pd
+import pandas as pd # to slow
 
 ONE_SHOT_BUDGET_USD = 100.0
 
@@ -108,6 +104,9 @@ def detect_episodes(
 ) -> list[Episode]:
     """Group consecutive mispriced states into episodes and size their profit.
 
+    Note to self: I had problems figuring this part out. So this function below was wirrten with Claude
+
+    
     A state is "flagged" when |spread| > threshold AND usd_bottleneck >= min_liquidity_usd
     (the trade-fill analog of the papers' Level-1 + $10 minimum-liquidity filters).
     Consecutive flagged states in the *same* direction (long vs short) are merged into

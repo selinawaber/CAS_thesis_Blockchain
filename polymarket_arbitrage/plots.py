@@ -1,10 +1,6 @@
 """Figures for the trade-price sum-to-1 arbitrage proxy.
 
-These plots are our analogs of the descriptive figures in Cheng et al. (2026) and
-Yang (2026) -- Figure 3.1/4.3 "Distribution of Arbitrage Episode Durations" and
-Figure 3.2/4.2 "Distribution of arbitrage opportunities relative to game start" --
-adapted to what `detection.run_detection` actually produces. Two adaptations are
-worth flagging:
+These plots follow Cheng et al (2026). Claude was helping me doing plots in the same way, so its nicer looking:
 
   * The papers plot opportunities relative to *game start*, since their NBA markets
     have a well-defined kickoff time. Our dataset has no such reference point (no

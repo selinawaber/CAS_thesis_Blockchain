@@ -1,8 +1,4 @@
-"""CLI entry point for the trade-price sum-to-1 arbitrage proxy analysis.
-
-See METHODOLOGY.md for the full write-up of the methodology this implements and
-§6 "How to run it" for example invocations. This script wires together
-`polymarket_arbitrage.data`, `.detection`, `.stats`, and `.plots`:
+"""CLI entry point for the trade-price sum-to-1 arbitrage  analysis.
 
   1. Load trades, restrict to two-sided CTF_EXCHANGE binary markets (`data.py`).
   2. Rank markets by USD volume and keep the top-n that clear `min_trades` (`data.py`).
@@ -29,7 +25,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--data",
-        default="trades0.parquet",
+        default="/Users/selinawaber/.cache/huggingface/hub/datasets--SII-WANGZJ--Polymarket_data/snapshots/6d3c336c39cf1a2dfe53d702ad2c110ab5bdbfde/trades.parquet",
         help="Path to the raw trades parquet file (default: trades0.parquet).",
     )
     parser.add_argument(
@@ -76,22 +72,15 @@ def main(argv: list[str] | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     t0 = time.time()
-    print(f"Loading trades from {args.data} ...")
-    raw = data.load_trades(args.data)
-    print(f"  {len(raw):,} rows loaded in {time.time() - t0:.1f}s")
-
-    print("Filtering to two-sided CTF_EXCHANGE binary markets ...")
-    binary = data.filter_binary_ctf_markets(raw)
-    del raw
-    print(f"  {len(binary):,} rows across {binary['condition_id'].nunique():,} candidate markets")
-
-    liquidity = data.compute_market_liquidity(binary)
-    filtered, selected = data.select_liquid_markets(
-        binary, liquidity, top_n=args.top_n, min_trades=args.min_trades
+    print(f"Loading and selecting liquid markets from {args.data} ...")
+    filtered, selected = data.load_and_select_liquid_markets(
+        args.data, top_n=args.top_n, min_trades=args.min_trades
     )
-    del binary
     n_markets_analyzed = len(selected)
-    print(f"  selected {n_markets_analyzed:,} markets (top-n={args.top_n}, min-trades={args.min_trades})")
+    print(
+        f"  {len(filtered):,} rows across {n_markets_analyzed:,} markets "
+        f"(top-n={args.top_n}, min-trades={args.min_trades}) in {time.time() - t0:.1f}s"
+    )
 
     print(f"Running episode detection at threshold={args.threshold} ...")
     t1 = time.time()
